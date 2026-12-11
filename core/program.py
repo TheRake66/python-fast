@@ -1,6 +1,9 @@
 from argparse import ArgumentParser, Namespace, _SubParsersAction
+from libraries.catchable import Catchable
 from libraries.setting import load_json
 import sys
+
+class FatalPythonError(Catchable): message="Python returned an error! Output:\n{}"
 
 def main():
   try:
@@ -39,7 +42,9 @@ def main():
     args.func(args)
     
   except Exception as e:
-    print(e)
+    if not isinstance(e, Catchable):
+      print(FatalPythonError(str(e)))
+    else: print(e)
     sys.exit(1)
 
 if __name__ == "__main__":

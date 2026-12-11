@@ -1,6 +1,6 @@
 [project]
 name = "Fast"
-version = "1.6.5"
+version = "1.6.7"
 
 [project.scripts]
 fast = "program:main"

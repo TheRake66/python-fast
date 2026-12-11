@@ -22,7 +22,8 @@ def load_json() -> None:
   global __settings, __used
   try:
     name: str = __DEFAULT_SETTINGS \
-      if not __save.is_file() else __save.read_text()
+      if not __save.is_file() \
+      else __save.read_text()
   except: raise SaveSettingsLocked()
   try:
     file: Path = __folder / name
